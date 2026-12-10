@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Bodyline Gym | Gym OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">B</div><div><b>THE BODYLINE GYM</b><span>GYM MANAGEMENT</span></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="dashboard"><span>▦</span> Overview</button>
+    <button class="nav" data-view="members"><span>♙</span> Members</button>
+    <button class="nav" data-view="renewals"><span>↻</span> Renewals</button>
+    <button class="nav" data-view="payments"><span>₹</span> Payments</button>
+    <button class="nav" data-view="reports"><span>▤</span> Reports</button>
+    <button class="nav" data-view="notifications"><span>◉</span> Notifications</button>
+    <div class="sidebar-bottom"><div class="status-dot"></div><div><b>System status</b><small>Membership data is up to date</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">THE BODYLINE GYM</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="today" id="todayLabel"></span><button class="primary" id="addMemberTop">＋ Add member</button><button class="logout-btn" id="logoutBtn">Sign out ↗</button></div></header>
+    <section id="dashboardView" class="view">
+      <div class="welcome"><div><div class="eyebrow light">YOUR GYM, AT A GLANCE</div><h2>Build strength.<br><em>Build community.</em></h2><p>Here’s what’s happening at The Bodyline Gym today.</p></div><div class="welcome-art"><span>THE BODYLINE</span><b>GYM</b><small>STRONGER EVERY DAY</small></div></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-head"><span>Total members</span><span class="stat-icon">♙</span></div><strong id="totalMembers">0</strong><small>All registered members</small></article>
+        <article class="stat"><div class="stat-head"><span>Active memberships</span><span class="stat-icon green">✓</span></div><strong id="activeMembers">0</strong><small>Currently eligible to train</small></article>
+        <article class="stat"><div class="stat-head"><span>Expiring in 7 days</span><span class="stat-icon orange">◷</span></div><strong id="upcomingMembers">0</strong><small>Renewal follow-up needed</small></article>
+        <article class="stat"><div class="stat-head"><span>Expired memberships</span><span class="stat-icon red">!</span></div><strong id="expiredMembers">0</strong><small>Members to reconnect with</small></article>
+      </div>
+      <div class="section-grid">
+        <section class="panel"><div class="panel-title"><div><h3>Memberships ending soon</h3><p>Members whose plans expire within 7 days</p></div><button class="text-btn" data-goto="renewals">View all →</button></div><div id="dashboardExpiring" class="table-wrap"></div></section>
+        <section class="panel quick-panel"><div class="panel-title"><div><h3>Quick actions</h3><p>Common tasks for your gym</p></div></div><button class="quick-action" id="quickAdd"><span class="quick-icon">＋</span><span><b>Add a new member</b><small>Register a member and membership</small></span><span>→</span></button><button class="quick-action" data-goto="notifications"><span class="quick-icon whatsapp">◉</span><span><b>Notification history</b><small>Review WhatsApp reminder activity</small></span><span>→</span></button><button class="quick-action" data-goto="members"><span class="quick-icon">⌕</span><span><b>Find a member</b><small>Search member records</small></span><span>→</span></button><div class="automation-note"><span>✦</span><div><b>Daily renewal checks</b><small>Scheduled every day at 9:00 AM</small></div><span class="enabled">Enabled</span></div></section>
+      </div>
+    </section>
+    <section id="membersView" class="view hidden"><div class="panel"><div class="panel-title members-heading"><div><h3>All members</h3><p>Manage member profiles and membership plans</p></div><div class="member-tools"><input id="memberSearch" placeholder="Search name or phone…" /><button class="primary" id="addMember">＋ Add member</button></div></div><div id="membersTable" class="table-wrap"></div></div></section>
+    <section id="renewalsView" class="view hidden"><div class="panel"><div class="panel-title"><div><h3>Renewal centre</h3><p>Prioritise upcoming and overdue memberships</p></div></div><div id="renewalsTable" class="table-wrap"></div></div></section>
+    <section id="paymentsView" class="view hidden">
+      <div class="panel"><div class="panel-title"><div><h3>Payment management</h3><p>Record collections and monitor outstanding membership balances.</p></div></div>
+        <div class="stats compact-stats"><article class="stat"><div class="stat-head"><span>Collected this month</span></div><strong id="paymentsMonthCollected">₹0</strong></article><article class="stat"><div class="stat-head"><span>Outstanding dues</span></div><strong id="paymentsOutstanding">₹0</strong></article><article class="stat"><div class="stat-head"><span>Payment records</span></div><strong id="paymentsCount">0</strong></article></div>
+        <div id="paymentsMembersTable" class="table-wrap"></div>
+      </div>
+      <div class="panel payments-history-panel"><div class="panel-title"><div><h3>Recent transactions</h3><p>Latest payments recorded in the system</p></div></div><div id="paymentsHistoryTable" class="table-wrap"></div></div>
+    </section>
+    <section id="reportsView" class="view hidden">
+      <div class="panel"><div class="panel-title"><div><h3>Gym reports</h3><p>Collections, outstanding dues and membership activity.</p></div><div class="member-tools"><input id="reportMonth" type="month"><button class="outline" id="exportReport">Export CSV</button></div></div>
+        <div class="stats report-stats">
+          <article class="stat"><div class="stat-head"><span>Collected this month</span></div><strong id="reportCollected">₹0</strong><small id="reportPaymentCount">0 payments</small></article>
+          <article class="stat"><div class="stat-head"><span>Outstanding dues</span></div><strong id="reportOutstanding">₹0</strong><small>Across current memberships</small></article>
+          <article class="stat"><div class="stat-head"><span>New members</span></div><strong id="reportNewMembers">0</strong><small>Added this month</small></article>
+          <article class="stat"><div class="stat-head"><span>Renewals</span></div><strong id="reportRenewals">0</strong><small>Recorded this month</small></article>
+        </div>
+        <div class="report-breakdown" id="reportBreakdown"></div>
+      </div>
+      <div class="panel report-chart-panel"><div class="panel-title"><div><h3>Monthly collections</h3><p>Payment receipts over the last six months</p></div></div><div id="monthlyCollections" class="monthly-chart"></div></div>
+    </section>
+    <section id="notificationsView" class="view hidden"><div class="panel"><div class="panel-title"><div><h3>Notification activity</h3><p>WhatsApp reminder delivery and preview history</p></div><button class="outline" id="runReminders">Run reminder check now</button></div><div class="notice">Reminders are checked daily. When WhatsApp is not configured, the system records preview messages instead of sending them.</div><div id="notificationsTable" class="table-wrap"></div></div></section>
+    <footer>THE BODYLINE GYM <span>MEMBERSHIP MANAGEMENT SYSTEM</span></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="memberModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">MEMBER PROFILE</div><h2 id="modalTitle">Add new member</h2></div><button class="close" id="closeModal">×</button></div>
+    <form id="memberForm"><input type="hidden" id="memberId">
+      <div class="form-grid"><label class="wide">Full name<input id="name" required placeholder="e.g. Rahul Sharma"></label><label>WhatsApp number<div class="phone-input"><span>+91</span><input id="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required placeholder="9876543210" aria-label="10-digit Indian mobile number"></div></label><label>Email address<input id="email" type="email" placeholder="Optional"></label>
+      <label>Membership plan<select id="plan"><option value="1 month">1 month · ₹1,000</option><option value="3 months">3 months · ₹2,200</option><option value="6 months">6 months · ₹5,000</option><option value="Annual">Annual · ₹10,000</option></select></label><label>Membership fee (₹)<input id="fee" type="number" min="0" step="1" value="1000" readonly></label>
+      <label>Start date<input id="start_date" type="date" required></label><label>End date<input id="end_date" type="date" required readonly><small class="field-hint">Calculated automatically from the plan and start date.</small></label>
+      <label><span id="initialPaidLabel">Amount paid now (₹)</span><input id="initial_paid" type="number" min="0" step="1" value="1500"></label>
+      <div class="payment-preview wide" id="paymentPreview" aria-live="polite"><div class="payment-preview-head"><span>Payment status</span><span id="paymentStatusValue" class="payment-status-chip pending">Pending</span></div><div class="payment-preview-details"><div><small>Amount paid</small><b id="paymentPaidValue">₹0</b></div><div><small>Outstanding balance</small><b id="paymentDueValue">₹1,500</b></div></div><small class="field-hint" id="paymentPreviewHint">Status updates automatically based on the membership fee and amount paid.</small></div><label class="wide consent-label"><input id="whatsapp_consent" type="checkbox"> Member has agreed to receive WhatsApp membership reminders.</label><label class="wide">Notes<textarea id="notes" rows="2" placeholder="Optional notes"></textarea></label></div>
+      <div class="form-actions"><button type="button" class="outline" id="cancelModal">Cancel</button><button type="submit" class="primary">Save member</button></div>
+    </form>
+  </div></div>
+  <div class="modal-backdrop hidden" id="paymentModal"><div class="modal payment-modal"><div class="modal-head"><div><div class="eyebrow">PAYMENT ENTRY</div><h2 id="paymentModalTitle">Record payment</h2></div><button class="close" id="closePaymentModal">×</button></div>
+    <form id="paymentForm"><input type="hidden" id="paymentMemberId"><div class="form-grid">
+      <label>Amount received (₹)<input id="paymentAmount" type="number" min="1" step="1" required></label>
+      <label>Payment date<input id="paymentDate" type="date" required></label>
+      <label>Payment method<select id="paymentMethod"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label>
+      <label>Reference / transaction ID<input id="paymentReference" placeholder="Optional"></label>
+      <label class="wide">Notes<textarea id="paymentNotes" rows="2" placeholder="Optional"></textarea></label>
+    </div><div class="form-actions"><button type="button" class="outline" id="cancelPayment">Cancel</button><button type="submit" class="primary">Save payment</button></div></form>
+  </div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/assets/app.js"></script>
+</body></html>
