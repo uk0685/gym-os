@@ -1,11 +1,114 @@
 const $ = id => document.getElementById(id);
 let membersCache = [];
-const money = n => "₹" + Number(n || 0).toLocaleString("en-IN", {maximumFractionDigits:0});
-const dateFmt = s => s ? new Date(s + "T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+const money = n => "\u20B9" + Number(n || 0).toLocaleString("en-IN", {maximumFractionDigits:0});
+const dateOnly = value => value ? String(value).slice(0,10) : "";
+const dateFmt = value => {
+ const date = dateOnly(value);
+ if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) return "-";
+ return new Date(date + "T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+};
 const PLAN_MONTHS = {"1 month":1,"3 months":3,"6 months":6,"Annual":12};
 const PLAN_PRICES = {"1 month":1000,"3 months":2200,"6 months":5000,"Annual":10000};
-function updatePlanPrice(){ $("fee").value=PLAN_PRICES[$("plan").value]||0; updatePaymentPreview(); }
-function calculateEndDate(startDate, plan){
+
+function syncPlanPicker(){
+ const select=$("plan"),value=$("planPickerValue"),menu=$("planPickerMenu");
+ if(!select||!value||!menu)return;
+ const plan=select.value;
+ value.textContent=plan+" - "+money(PLAN_PRICES[plan]||0);
+ menu.querySelectorAll("[data-plan-option]").forEach(button=>{
+  const active=button.dataset.planOption===plan;
+  button.classList.toggle("selected",active);
+  button.setAttribute("aria-pressed",active?"true":"false");
+ });
+}
+function updatePlanPrice(){
+ const fee=Number(PLAN_PRICES[$("plan").value]||0);
+ $("fee").value=fee;
+ const editing=!!$("memberId").value;
+ let paid=Math.max(0,Number($("initial_paid").value||0));
+ if(!editing&&paid>fee){paid=fee;$("initial_paid").value=fee;}
+ updatePaymentPreview({paidAmount:paid});
+ syncPlanPicker();
+}
+function setupPlanPicker(){
+ const select=$("plan");
+ if(!select||select.dataset.planPickerReady==="true")return;
+ const oldLabel=select.closest("label");
+ if(!oldLabel||!oldLabel.parentNode)return;
+ const parent=oldLabel.parentNode;
+ const field=document.createElement("div");
+ field.className="plan-field";
+ const caption=document.createElement("label");
+ caption.htmlFor="planPickerButton";
+ caption.textContent="Membership plan";
+ const picker=document.createElement("div");
+ picker.className="plan-picker";
+ const trigger=document.createElement("button");
+ trigger.type="button";
+ trigger.className="plan-picker-trigger";
+ trigger.id="planPickerButton";
+ trigger.setAttribute("aria-haspopup","true");
+ trigger.setAttribute("aria-expanded","false");
+ trigger.setAttribute("aria-controls","planPickerMenu");
+ const value=document.createElement("span");
+ value.id="planPickerValue";
+ const chevron=document.createElement("span");
+ chevron.className="plan-picker-chevron";
+ chevron.setAttribute("aria-hidden","true");
+ chevron.textContent="v";
+ trigger.append(value,chevron);
+ const menu=document.createElement("div");
+ menu.className="plan-picker-menu hidden";
+ menu.id="planPickerMenu";
+ menu.setAttribute("role","group");
+ menu.setAttribute("aria-label","Membership plans");
+ Array.from(select.options).forEach(option=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="plan-option";
+  button.dataset.planOption=option.value;
+  const planName=document.createElement("span");
+  planName.textContent=option.textContent.trim();
+  const price=document.createElement("b");
+  price.textContent=money(PLAN_PRICES[option.value]||0);
+  button.append(planName,price);
+  menu.appendChild(button);
+ });
+ parent.insertBefore(field,oldLabel);
+ field.append(caption,select,picker);
+ picker.append(trigger,menu);
+ oldLabel.remove();
+ select.classList.add("plan-native-select");
+ select.setAttribute("aria-hidden","true");
+ select.tabIndex=-1;
+ select.dataset.planPickerReady="true";
+ trigger.addEventListener("click",()=>{
+  const opening=menu.classList.contains("hidden");
+  menu.classList.toggle("hidden",!opening);
+  trigger.setAttribute("aria-expanded",opening?"true":"false");
+ });
+ menu.addEventListener("click",event=>{
+  const button=event.target.closest("[data-plan-option]");
+  if(!button)return;
+  select.value=button.dataset.planOption;
+  menu.classList.add("hidden");
+  trigger.setAttribute("aria-expanded","false");
+  select.dispatchEvent(new Event("change",{bubbles:true}));
+ });
+ document.addEventListener("click",event=>{
+  if(!event.target.closest(".plan-picker")){
+   menu.classList.add("hidden");
+   trigger.setAttribute("aria-expanded","false");
+  }
+ });
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+   menu.classList.add("hidden");
+   trigger.setAttribute("aria-expanded","false");
+  }
+ });
+ syncPlanPicker();
+}function calculateEndDate(startDate, plan){
  if(!startDate || !PLAN_MONTHS[plan]) return "";
  const [year,month,day]=startDate.split("-").map(Number);
  const targetMonthIndex=(month-1)+PLAN_MONTHS[plan];
@@ -45,7 +148,7 @@ function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");
 function statusPill(status){const key=String(status).toLowerCase().replace(/\s+/g,"-");return `<span class="pill ${key}">${esc(status)}</span>`}
 function memberRows(rows, actions=true){
  if(!rows.length)return `<div class="empty">No members found. Add your first gym member to get started.</div>`;
- return `<table><thead><tr><th>MEMBER</th><th>PLAN</th><th>END DATE</th><th>STATUS</th><th>PAYMENT</th>${actions?"<th></th>":""}</tr></thead><tbody>${rows.map(m=>`<tr><td class="member-cell"><b>${esc(m.name)}</b><small>${esc(m.phone)}</small></td><td>${esc(m.plan)}</td><td>${dateFmt(m.end_date)}${m.daysLeft>=0&&m.daysLeft<=7?`<small style="display:block;color:#c27b21;margin-top:3px">${m.daysLeft===0?"Expires today":`${m.daysLeft} days left`}</small>`:""}</td><td>${statusPill(m.status)}</td><td>${statusPill(m.payment_status)}</td>${actions?`<td><button class="row-action" data-edit="${m.id}">Edit</button> <button class="row-action" data-renew="${m.id}">Renew</button></td>`:""}</tr>`).join("")}</tbody></table>`;
+ return `<table><thead><tr><th>MEMBER</th><th>PLAN</th><th>END DATE</th><th>STATUS</th><th>PAYMENT</th>${actions?"<th></th>":""}</tr></thead><tbody>${rows.map(m=>`<tr><td class="member-cell"><b>${esc(m.name)}</b><small>${esc(m.phone)}</small></td><td>${esc(m.plan)}</td><td>${dateFmt(m.end_date)}${m.daysLeft>=0&&m.daysLeft<=7?`<small style="display:block;color:#c27b21;margin-top:3px">${m.daysLeft===0?"Expires today":`${m.daysLeft} days left`}</small>`:""}</td><td>${statusPill(m.status)}</td><td>${statusPill(m.payment_status)}</td>${actions?`<td><button class="row-action" data-edit="${m.id}">Edit</button> <button class="row-action" data-renew="${m.id}">Renew</button> <button class="row-action delete-action" data-delete="${m.id}">Delete</button></td>`:""}</tr>`).join("")}</tbody></table>`;
 }
 async function loadDashboard(){
  const d=await api("/api/dashboard");
@@ -134,6 +237,7 @@ function openModal(member){
  $("whatsapp_consent").checked=!!member?.whatsapp_consent;
  updateEndDate();
  updatePaymentPreview(member||null);
+ syncPlanPicker();
  $("memberModal").classList.remove("hidden");
 }
 function closeModal(){$("memberModal").classList.add("hidden")}
@@ -167,6 +271,26 @@ document.addEventListener("click",async e=>{
    await refresh();toast("Membership renewed successfully");
  }catch(err){toast(err.message)}
 });
+document.addEventListener("click", async e => {
+ const b = e.target.closest("[data-delete]");
+ if (!b) return;
+ const id = b.dataset.delete;
+ const member = membersCache.find(m => String(m.id) === String(id));
+ const name = member ? member.name : "this member";
+ if (!confirm(`Delete ${name}? This action cannot be undone. Continue?`)) return;
+ b.disabled = true;
+ try {
+  await api("/api/members/" + encodeURIComponent(id), {method:"DELETE"});
+  await refresh();
+  toast(`${name} deleted successfully`);
+ } catch (err) {
+  toast(err.message);
+  b.disabled = false;
+ }
+});
+
+setupPlanPicker();
+syncPlanPicker();
 $("plan").addEventListener("change",()=>{updateEndDate();updatePlanPrice();});
 $("start_date").addEventListener("change",updateEndDate);
 $("fee").addEventListener("input",()=>updatePaymentPreview($("memberId").value?{paidAmount:Number($("initial_paid").value||0)}:null));

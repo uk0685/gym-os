@@ -8,3 +8,7 @@ data/
 *.sqlite3
 npm-debug.log*
 .DS_Store
+
+# Local development backups
+*.backup-*
+*_backup.js

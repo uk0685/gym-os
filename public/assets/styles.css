@@ -32,3 +32,244 @@
 .pill.partially-paid{background:#fff5e8;color:#b9781c}
 
 .payment-preview{border:1px solid #e7e9ed;border-radius:8px;padding:13px 14px;background:#fbfbfc}.payment-preview-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#555e68}.payment-status-chip{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800}.payment-status-chip.paid{background:#e9f7f0;color:#16865c}.payment-status-chip.pending{background:#fff5e8;color:#b9781c}.payment-status-chip.partially-paid{background:#fff0e8;color:#b96a28}.payment-preview-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.payment-preview-details small,.payment-preview-details b{display:block}.payment-preview-details small{font-size:9px;color:#9297a0;margin-bottom:4px}.payment-preview-details b{font:800 17px Manrope;color:#202329}
+
+/* ==========================================================
+   Responsive layout improvements: tablet, mobile and touch
+   Appended overrides only. Existing desktop styling retained.
+   ========================================================== */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 320px; overflow-x: hidden; }
+button, input, select, textarea { font: inherit; }
+button, .nav, .quick-action, .row-action { touch-action: manipulation; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #e43d45;
+  outline-offset: 2px;
+}
+.main, .view, .panel, .section-grid > *, .stats > * { min-width: 0; }
+.table-wrap { max-width: 100%; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.table-wrap table { min-width: 680px; }
+.row-action { min-height: 36px; padding: 7px 9px; }
+.primary, .outline, .logout-btn { min-height: 42px; }
+.member-tools input, .form-grid input, .form-grid select, .form-grid textarea { min-height: 42px; }
+
+/* Tablet: retain a full labelled sidebar, but reclaim workspace width. */
+@media (min-width: 701px) and (max-width: 1024px) {
+  .sidebar { width: 196px; padding: 22px 12px; }
+  .brand { padding: 0 5px 30px; gap: 9px; }
+  .brand b { font-size: 12px; letter-spacing: 1px; }
+  .brand span { font-size: 8px; letter-spacing: 1.2px; }
+  .main { margin-left: 196px; padding: 0 20px; }
+  .topbar { gap: 12px; }
+  .top-actions { gap: 9px; }
+  .today { display: none; }
+  .welcome { padding: 24px; }
+  .welcome-art { padding-right: 8px; }
+  .welcome-art span, .welcome-art b { font-size: clamp(22px, 3vw, 34px); letter-spacing: 1.5px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-grid { grid-template-columns: minmax(0, 1fr); }
+  .report-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-breakdown { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .panel { padding: 17px; }
+}
+
+/* Mobile: replace the narrow icon-only sidebar with an always-visible bottom nav. */
+@media (max-width: 700px) {
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .sidebar {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: calc(64px + env(safe-area-inset-bottom));
+    min-height: 64px;
+    padding: 5px 5px env(safe-area-inset-bottom);
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-top: 1px solid #303238;
+    z-index: 20;
+    scrollbar-width: none;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .brand, .side-label, .sidebar-bottom { display: none !important; }
+  .sidebar .nav,
+  .sidebar .nav:not(.active) {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 112px;
+    min-height: 52px;
+    margin: 0;
+    padding: 6px 2px 5px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 8px;
+    box-shadow: none;
+    text-align: center;
+    color: #aeb2b9;
+    font: 600 9px/1.15 "DM Sans", sans-serif;
+    white-space: nowrap;
+  }
+  .sidebar .nav span {
+    display: block;
+    width: auto;
+    font-size: 17px;
+    line-height: 1;
+  }
+  .sidebar .nav.active {
+    background: #292c32;
+    color: #fff;
+    box-shadow: inset 0 2px var(--red);
+  }
+  .main { margin-left: 0; padding: 0 14px; max-width: none; }
+  .topbar {
+    min-height: 82px;
+    height: auto;
+    padding: 13px 0;
+    gap: 10px;
+  }
+  .topbar h1 { font-size: 21px; }
+  .topbar .eyebrow { font-size: 8px; }
+  .top-actions { gap: 7px; }
+  .top-actions .today { display: none; }
+  .top-actions .primary, .top-actions .logout-btn {
+    min-height: 40px;
+    padding: 9px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .welcome { min-height: 0; padding: 22px 19px; }
+  .welcome h2 { font-size: clamp(22px, 6vw, 27px); }
+  .welcome p { max-width: 250px; line-height: 1.5; }
+  .welcome-art { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 12px 0; }
+  .stat { padding: 12px; min-width: 0; }
+  .stat-head { gap: 5px; font-size: 10px; }
+  .stat strong { font-size: 23px; margin: 9px 0 2px; }
+  .stat small { font-size: 9px; line-height: 1.35; }
+  .section-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .panel { padding: 14px; border-radius: 9px; }
+  .panel-title { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .panel-title h3 { font-size: 14px; }
+  .panel-title p { line-height: 1.4; }
+  .members-heading { align-items: stretch; flex-direction: column; }
+  .member-tools { width: 100%; display: flex; flex-wrap: wrap; }
+  .member-tools input { width: 100%; min-width: 0; flex: 1 1 150px; }
+  .member-tools .primary, .member-tools .outline { flex: 0 0 auto; }
+  .table-wrap { margin-right: -2px; }
+  .table-wrap table { min-width: 700px; }
+  th { padding: 10px 9px; }
+  td { padding: 12px 9px; }
+  .row-action { min-height: 40px; padding: 8px 10px; font-size: 11px; }
+  .compact-stats, .report-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .report-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .report-breakdown-item { padding: 10px; min-width: 0; }
+  .report-breakdown-item b { font-size: 17px; overflow-wrap: anywhere; }
+  .chart-row { grid-template-columns: 58px minmax(35px, 1fr) 78px; gap: 7px; }
+  .chart-row, .chart-row b { font-size: 10px; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .form-grid label.wide { grid-column: auto; }
+  .modal-backdrop { padding: 8px; align-items: end; }
+  .modal { width: 100%; max-height: 92dvh; padding: 18px 15px calc(18px + env(safe-area-inset-bottom)); border-radius: 14px 14px 10px 10px; }
+  .modal-head { margin-bottom: 15px; }
+  .modal-head h2 { font-size: 19px; }
+  .form-actions { position: sticky; bottom: -18px; background: #fff; padding: 12px 0 3px; }
+  .form-actions button { flex: 1; min-height: 44px; }
+  .payment-preview-details { gap: 8px; }
+  .toast { left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); text-align: center; }
+  footer { line-height: 1.8; padding-bottom: 12px; }
+  footer span { display: block; margin-left: 0; }
+}
+
+@media (max-width: 380px) {
+  .main { padding-left: 10px; padding-right: 10px; }
+  .topbar h1 { font-size: 19px; }
+  .top-actions .primary, .top-actions .logout-btn { padding: 8px; font-size: 9px; }
+  .stats { gap: 7px; }
+  .stat { padding: 10px; }
+  .stat-head { font-size: 9px; }
+  .stat-icon { width: 25px; height: 25px; }
+  .report-breakdown-item span { font-size: 9px; }
+  .sidebar .nav, .sidebar .nav:not(.active) { font-size: 8px; }
+}
+
+/* Bodyline membership plan picker: keeps the option list inside the form on small screens. */
+.form-grid .plan-field{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;color:#5c626b;font-size:10px;font-weight:700;}
+.plan-field>label{display:block;margin:0;color:#5c626b;font-size:10px;font-weight:700;}
+.plan-picker{position:relative;width:100%;min-width:0;max-width:100%;}
+.plan-native-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+.plan-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;max-width:100%;min-height:44px;margin:0;padding:10px 12px;border:1px solid #e2e4e8;border-radius:7px;background:#fff;color:#222;text-align:left;font:12px "DM Sans",sans-serif;box-sizing:border-box;}
+.plan-picker-trigger:focus-visible{outline:2px solid #e43d45;outline-offset:2px;}
+.plan-picker-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.plan-picker-chevron{flex:0 0 auto;color:#777d86;font-size:17px;}
+.plan-picker-menu{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:80;width:100%;max-width:100%;max-height:min(220px,30vh);overflow-y:auto;overflow-x:hidden;padding:5px;border:1px solid #e5e7eb;border-radius:9px;background:#fff;box-shadow:0 12px 30px #10121624;box-sizing:border-box;}
+.plan-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;min-height:43px;padding:10px 11px;border:0;border-radius:6px;background:#fff;color:#30343a;text-align:left;font:500 12px "DM Sans",sans-serif;box-sizing:border-box;}
+.plan-option b{flex:0 0 auto;font-weight:700;}
+.plan-option:hover,.plan-option.selected{background:#fff0f0;color:#bd2833;}
+.plan-option:focus-visible{outline:2px solid #e43d45;outline-offset:-2px;}
+@media(max-width:700px){.plan-picker-menu{max-height:28vh;}}
+
+/* BODYLINE MOBILE MODAL ACTION FIX */
+@media (max-width: 700px) {
+  /* Keep the open modal above the fixed mobile navigation. */
+  .modal-backdrop {
+    z-index: 40;
+    padding: 8px;
+    align-items: center;
+  }
+
+  /* Keep the modal within the available phone height. */
+  .modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  /* Keep the modal title and close button visible. */
+  .modal-head {
+    flex: 0 0 auto;
+  }
+
+  /* Make the form a constrained vertical layout. */
+  .modal > form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Only the form fields scroll. */
+  .modal > form > .form-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 3px 12px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Keep Cancel and Save Member visible at the bottom. */
+  .modal > form > .form-actions {
+    position: relative;
+    bottom: auto;
+    z-index: 2;
+    flex: 0 0 auto;
+    margin-top: 8px;
+    padding: 12px 0 max(4px, env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #eceef1;
+  }
+
+  .modal > form > .form-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 46px;
+  }
+}
